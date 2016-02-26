@@ -1,6 +1,11 @@
 #Introduction
 Started as a pure bridge between the MySensors RF nodes and the OpenHab controller, this piece of software has grown towards a Smart Gateway, capable of more than just being a bridge. The hardware to run this code on is the ESP8266 wifi module.
 
+#The Mysensors reference setup
+The wireless sensor network targetted by this project consists of 3 main parts:
+* Sensor- and actuator nodes, basically Arduino-like modules, with a NRF24l01+ module for access to the RF network, and sensors and/or actuators attached to them.
+* A gateway to bridge the RF network and the wifi network, which can be made smart bij enabling extra features.
+* A controller to orchestrate everything, like making actuators react on sensor events.
 [[wsn_overview.jpg|alt=overview]]
 
 Features now include:
