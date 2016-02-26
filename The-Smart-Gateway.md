@@ -70,3 +70,6 @@ It is also possible to do the flashing manually bu using esptool directly. It is
 
 
 After that the firmware can be flashed over-the-air. The gateway will download the firmware via HTTP from a webserver.
+
+#Checking what's going on
+    python -m serial.tools.miniterm /dev/ttyUSB0 115200
