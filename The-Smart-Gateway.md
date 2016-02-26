@@ -24,4 +24,28 @@ There are 2 types of platforms that need to be mentioned. The "real product" pla
 
 #Toolchain
 
-#Software
+#Building the firmware
+Building the firmware can be done in a few steps. First of all the repository should be cloned.
+
+    git clone https://github.com/WSNhub/MySensorsGateway.git
+
+Next step is to fetch all libraries like Sming, the MySensors and SD card library. This is automatically done when executing the setup script.
+
+    cd MySensorsGateway
+    ./setup.sh
+
+Now that the setup is done, a simple "make" will build the source. When this is done, the 3 firmware files are ready.
+
+    make
+
+#Flashing the firmware
+The first time an ESP8266 needs to be flashed via an USB cable. A simple "make flash" will transfer the images by using esptool, a tool that is incorporated in the toolchain.
+
+    make flash
+
+It is also possible to do the flashing manually bu using esptool directly. It is however important to use the correct arguments here.
+
+    /opt/esp-open-sdk/esptool/esptool.py -p /dev/ttyUSB0 -b 115200 write_flash -ff 40m -fm qio -fs 32m 0x00000 out/firmware/rboot.bin 0x02000 out/firmware/rom0.bin 0x100000 out/firmware/spiff_rom.bin
+
+
+After that the firmware can be flashed over-the-air. The gateway will download the firmware via HTTP from a webserver.
