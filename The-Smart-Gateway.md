@@ -23,6 +23,27 @@ The wireless sensor network targetted by this project consists of 3 main parts:
 There are 2 types of platforms that need to be mentioned. The "real product" platform which can be deployed, and a prototyping platform that is used for development, testing and firmware validation.
 
 #Toolchain
+To build firmware for the ESP8266 a toolchain is required. A toolchain contains a compiler specifically for that CPU and the SDK with contains source and blobs containing the core code to get the chip up and running.
+As there is a growing community around ESP8266, there are a few alternative toolchains assembled by enthousiasts. First of all there is the esp-open-sdk which allows you to build a toolchain from source, and should be supported on Windows (cygwin), Mac and Linux. Another variant, which this project uses for automated builds on Travis-ci is the esp-alt-sdk. The esp-alt-sdk needs you to fully compile it, the second one comes in compiled form and only needs to be extracted. Both should allow you to build the gateway source. The below examples are for Ubuntu, but other OSses should work similarly.
+
+##esp-open-sdk
+Install dependencies:
+
+    sudo apt-get install make unrar autoconf automake libtool libtool-bin gcc g++ gperf flex bison texinfo gawk ncurses-dev libexpat-dev python sed python-serial srecord bc
+
+Fetch the esp-open-sdk repository and start building (make you have write access to /opt):
+
+    cd /opt
+    git clone https://github.com/pfalcon/esp-open-sdk.git
+    cd esp-open-sdk
+    make STANDALONE=y # It will take a while...
+
+##esp-alt-sdk
+The esp-alt-sdk comes in compiled form, so the only action needed is download and unpack. This is the sdk used for automated builds so as long as the build is not broken you can be sure that your local build will work fine with this sdk.
+
+    Download from https://bintray.com/kireevco/generic/esp-alt-sdk/1.5.0/view
+
+For simplicity also put it in the directory /opt/esp-open-sdk. True, this is ugly but it makes it easier to start building the source code. If the path is different, some scripts have to be patched. So ugly will do for now.
 
 #Building the firmware
 Building the firmware can be done in a few steps. First of all the repository should be cloned.
