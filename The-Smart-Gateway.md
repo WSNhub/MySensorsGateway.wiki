@@ -1,7 +1,7 @@
 #Introduction
 Started as a pure bridge between the MySensors RF nodes and the OpenHab controller, this piece of software has grown towards a Smart Gateway, capable of more than just being a bridge. The hardware to run this code on is the ESP8266 wifi module.
 
-[[https://github.com/WSNhub/MySensorsGateway/blob/master/img/wsn_overview.jpg|alt=overview]]
+[[wsn_overview.jpg|alt=overview]]
 
 Features now include:
 * locally attached I/O without the need of a node
