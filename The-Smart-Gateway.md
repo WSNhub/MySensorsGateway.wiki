@@ -29,12 +29,13 @@ As there is a growing community around ESP8266, there are a few alternative tool
 ##esp-open-sdk
 Install dependencies:
 
-    sudo apt-get install make unrar autoconf automake libtool libtool-bin gcc g++ gperf flex bison texinfo gawk ncurses-dev libexpat-dev python sed python-serial srecord bc
+    sudo apt-get install make unrar autoconf automake libtool gcc g++ gperf flex bison texinfo gawk ncurses-dev libexpat-dev python sed python-serial srecord bc
 
 Fetch the esp-open-sdk repository and start building (make you have write access to /opt):
 
     cd /opt
-    git clone https://github.com/pfalcon/esp-open-sdk.git
+    git clone -- recursive https://github.com/pfalcon/esp-open-sdk.git
+    chown -R <your-user> esp-open-sdk/
     cd esp-open-sdk
     make STANDALONE=y # It will take a while...
 
