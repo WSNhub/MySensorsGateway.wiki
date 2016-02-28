@@ -20,7 +20,7 @@ This Smart Gateway comes with a scripting engine. It is basically a JavaScript i
 As the ESP has a webserver incorporated, is can be nice to have the flexibility to add custom webpages outside of the internal flash chip. The size of the file system on that chip is smaller than 1MB, which does not leave you much space to add real webpages, let alone javascript or css files. To overcome this it is possible to load these from an attached SD card. The size of that card can be up to 2GB. We have not tried any bigger cards, maybe they do work but they might as well not work. Anyway 2GB would be enough for some webpages right?
 Another use for these would be logging, although not implemented at this time.
 ###And many more
-Obviously there are many cool things inside this firmware at this time, but the coolest ones are the ones you are joint to add. So feel free to propose virtually anything, knowing you will have to defend your idea in front of a jury :-)
+Obviously there are many cool things inside this firmware at this time, but the coolest ones are the ones you are going to add. So feel free to propose virtually anything, knowing you will have to defend your idea in front of a jury :-)
 ###In progress
 MySensors message signing. Signing each and every message blocks replay attacks. In other words, nobody can spoof messages in your RF network.
 
