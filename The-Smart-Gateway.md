@@ -54,7 +54,7 @@ Fetch the esp-open-sdk repository and start building (make you have write access
     cd esp-open-sdk
     make STANDALONE=y # It will take a while...30+ minutes
 
-##esp-alt-sdk
+##esp-alt-sdk (optional)
 The esp-alt-sdk comes in compiled form, so the only action needed is download and unpack. This is the sdk used for automated builds so as long as the build is not broken you can be sure that your local build will work fine with this sdk.
 
     Download from https://bintray.com/kireevco/generic/esp-alt-sdk/1.5.0/view
