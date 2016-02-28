@@ -20,7 +20,7 @@ This Smart Gateway comes with a scripting engine. It is basically a JavaScript i
 As the ESP has a webserver incorporated, is can be nice to have the flexibility to add custom webpages outside of the internal flash chip. The size of the file system on that chip is smaller than 1MB, which does not leave you much space to add real webpages, let alone javascript or css files. To overcome this it is possible to load these from an attached SD card. The size of that card can be up to 2GB. We have not tried any bigger cards, maybe they do work but they might as well not work. Anyway 2GB would be enough for some webpages right?
 Another use for these would be logging, although not implemented at this time.
 ###And many more
-Obviously there are many cool things inside this firmware at this time, but the coolest ones are the ones you are goint to add. So feel free to propose virtually anything, knowing you will have to defend your idea in front of a jury :-)
+Obviously there are many cool things inside this firmware at this time, but the coolest ones are the ones you are joint to add. So feel free to propose virtually anything, knowing you will have to defend your idea in front of a jury :-)
 ###In progress
 MySensors message signing. Signing each and every message blocks replay attacks. In other words, nobody can spoof messages in your RF network.
 
@@ -54,7 +54,7 @@ The connection to the ESP is as follows:
 ###Prototyping
 As there is some active development going on for the Smart Gateway, it makes sense to have a prototyping platform that allows you to test new code or images before deploying them to your actual MySensors network. The core developers try to run as many tests as possible before pushing new code, but there is no automated regression infrastructure yet. Only whether or not the code builds is validated using the https://travis-ci.org service.
 
-There are many options for a prototyping platform. Either a bare ESP8266 on a breadboard, a NodeMCU, various ESP8266 breakout boards either with USB or wothout or the WeMos board. They all run this firmware, as long as the ESP is equipped with 4MB flash. Do note that it is megabyte, not megabit!
+There are many options for a prototyping platform. Either a bare ESP8266 on a breadboard, a NodeMCU, various ESP8266 breakout boards either with USB or without or the WeMos board. They all run this firmware, as long as the ESP is equipped with 4MB flash. Do note that it is megabyte, not megabit!
  
 The WeMos platform is the most simple to use for prototyping as it has the formfactor of an Arduino uno and thus many shields fit on it. As the ESP does not have as many I/O pins as an Arduino, only a couple of shields make sense though.
 
