@@ -100,7 +100,9 @@ Extra steps required on CentOS (still not working!!!):
     yum install gperf
 
     #install makeinfo (textinfo package)
-    yum install texinfo
+    sudo yum install texinfo
+
+    sudo yum install help2man
 
 ###esp-alt-sdk (optional)
 The esp-alt-sdk comes in compiled form, so the only action needed is download and unpack. This is the sdk used for automated builds so as long as the build is not broken you can be sure that your local build will work fine with this sdk.
