@@ -85,6 +85,21 @@ Fetch the esp-open-sdk repository and start building (make you have write access
     cd esp-open-sdk
     make STANDALONE=y # It will take a while...30+ minutes
 
+Extra steps required on CentOS:
+
+    #upgrade autoconf
+    cd /tmp
+    wget http://ftp.gnu.org/gnu/autoconf/autoconf-2.69.tar.gz
+    tar xvfvz autoconf-2.69.tar.gz
+    cd autoconf-2.69
+    ./configure
+    make
+    sudo make install
+
+    #install gperf
+    yum install gperf
+
+
 ###esp-alt-sdk (optional)
 The esp-alt-sdk comes in compiled form, so the only action needed is download and unpack. This is the sdk used for automated builds so as long as the build is not broken you can be sure that your local build will work fine with this sdk.
 
