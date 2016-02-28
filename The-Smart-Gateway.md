@@ -156,7 +156,7 @@ The ESP always outputs debug information to the serial interface (USB). This inf
     Commandhandlercommand showConfig registered
     Commandhandlercommand base-address registered
     Commandhandlercommand pong registered
-    Station configuration was updated to: telenet-61A53
+    Station configuration was updated to: WsnAtWork
     Set AP configuration in background
     Commandhandlercommand upgrade registered
     mode : sta(18:fe:34:dc:0f:28) + softAP(1a:fe:34:dc:0f:28)
@@ -240,8 +240,14 @@ There is a useful "info" command that shows you some useful system information, 
     
     MySensorsGateway > 
 
-##The web configuration interface
-
-#Checking what's going on
+After flashing a connection to the serial interface is automatically attempted. There is however a way to connect manually:
     python -m serial.tools.miniterm /dev/ttyUSB0 115200
-info command => base address
+
+When connecting fails (on modules with a cheap USB chip) a workaround that might work is:
+    python -m serial.tools.miniterm /dev/ttyUSB0 9600
+    <ctrl>]
+    python -m serial.tools.miniterm /dev/ttyUSB0 115200
+
+##The web configuration interface
+When the system starts it starts an access point and starts a webserver. The SSID of the access point is built out of "MySensors gateway " and the unique id of this system "System Chip ID     : dc0f28". In the above example this results in "MySensors gateway dc0f28". Currently there is no way to change that, but it could be added. By default there is no password so you can connect to it and use the ip 192.168.4.1 for http and telnet.
+The web configuration will allow you to set up your network configuration, an AP password and MQTT settings. When all is set up properly the gateway can connect to an MQTT server in order to communicate with the controller.
