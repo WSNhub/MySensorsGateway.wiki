@@ -1,13 +1,26 @@
 #Introduction
 Started as a pure bridge between the MySensors RF nodes and the OpenHab controller, this piece of software has grown towards a Smart Gateway, capable of more than just being a bridge. The hardware to run this code on is the ESP8266 wifi module.
 
-Features now include:
-* locally attached I/O without the need of a node
-* be a time source for the RF network when a hardware RTC is available
-* store data on an SD card and retrieve it (custom web pages, logging,...)
-* a scripting engine that allows adding of rules triggered by input/output state changes
-* over-the-air (OTA) upgrades
-* ...
+#Features
+##Over-the-air upgrades
+The ESP8266 comes with a 4MB flash chip. In the boot loader (rboot) this is divided in 4 parts. 2 of the parts are used to store firmware, to other for a read-write file system. Because there are 2 locations for firmware and only one is used at a time, this allows us to download a new version of the firmware to the unused location, do some verification and if all is well reboot into the new location. If at all the upgrade would fail, no harm would be done as the current firmware is still untouched.
+##Web-based configuration
+As explained above, there are 2 locations to store a read-write file system. Only one of them is used at a time and it is flashed together with the firmware. This file system is used to store the settings you make, but also holds the html webpages needed for web-based configuration. This file system is built together with the firmware and the html pages are also in the repository in the spiffs directory.
+##Built-in access point
+The ESP8266 can connect to your network, get an IP over DHCP and as soon as that is done you can access the web-based configuration from there. But until you have configured your network SSID and password, the ESP can not connect to your network. So for that an access point is enabled inside the ESP to which you can connect to do the initial configuration. You will notice an SSID in the form of "MySensors gateway <unique id>". As soon as you are connected to that access point you can browse to http://192.168.4.1 to reach the configuration pages. Initially there is no protection on it, but you can configure a WPA key for it. 
+##Be a MySensors gateway
+Above all, we need a gateway between the RF nodes and the OpenHab controller which can be reached through wifi. Well if it's not reachable through wifi what would be the point right?
+##Provide I/O in the gateway itself
+Although not foreseen in MySensors itself, this Smart Gateway provides a way to connect I/O extenders locally. In theory up to 8 MCP23017 16-pin extenders good for 16 inputs or outputs each, and up to 8 PCF??? extenders good for 4 analog inputs each. This feature is useful in a topology where the gateway is collocated in the fuses cabinet where also relays are present. Adding an additional node there would just eat up space that scarce in there anyway.
+##Be time-aware
+The gateway accepts 2 types of Real-time Clock (RTC) chips. This kind of chip allows the module to keep track of time. One application of that is that the gateway can be a time source towards the RF nodes. Some nodes potentially require time knowledge to do time-based actions. Another future use of tihs will be explained below.
+##Allow scripting
+This Smart Gateway comes with a scripting engine. It is basically a JavaScript interpreter that allows execution of code to interact with the RF network. Imagine you have one node that is attached to a push button and one node that is attached to a relay controlling a light bulb. If the logic you want is "when I push the button I want the state of the relay to toggle" then it might overkill to let OpenHab handle that. In that case a simple rule could be scripted in the gateway so that the gateway handles the toggling of the relay state. Another reason to add this in the gateway might be that potentially the path between the gateway and the machine running OpenHab might get broken while you still want the light to toggle when pushing the button, no matter what. If no complex rules are required it would even be possible to add the controller functionality in the gateway, but you lose the almost unlimited capabilities of OpenHab. Also here time-based rules would require the presence of an RTC chip.
+##Extend the internal storage with an SD card
+As the ESP has a webserver incorporated, is can be nice to have the flexibility to add custom webpages outside of the internal flash chip. The size of the file system on that chip is smaller than 1MB, which does not leave you much space to add real webpages, let alone javascript or css files. To overcome this it is possible to load these from an attached SD card. The size of that card can be up to 2GB. We have not tried any bigger cards, maybe they do work but they might as well not work. Anyway 2GB would be enough for some webpages right?
+Another use for these would be logging, although not implemented at this time.
+##And many more
+Obviously there are many cool things inside this firmware at this time, but the coolest ones are the ones you are goint to add. So feel free to propose virtually anything, knowing you will have to defend your idea in front of a jury :-)
 
 #The Mysensors reference setup
 The wireless sensor network targetted by this project consists of 3 main parts:
@@ -46,7 +59,20 @@ The esp-alt-sdk comes in compiled form, so the only action needed is download an
 
 For simplicity also put it in the directory /opt/esp-open-sdk. True, this is ugly but it makes it easier to start building the source code. If the path is different, some scripts have to be patched. So ugly will do for now.
 
+##Serial connection to the ESP
+When flashing is complete, a serial connection to the ESP will be set up. This allows you to enter commands to for example check the state of the ESP. The tool used for that is a python tool which probably is not installed on your system yet. First we are going to install pip for python, a tool that lets you easily install python extensions:
+
+    sudo apt-get install python-pip
+
+Next we install the actual pyserial extension:
+
+    sudo pip install pyserial --upgrade
+
+More information on this topic can be found on the adafruit website:
+https://learn.adafruit.com/arduino-lesson-17-email-sending-movement-detector/installing-python-and-pyserial
+
 #Building the firmware
+##We tried to keep it simple...
 Building the firmware can be done in a few steps. First of all the repository should be cloned.
 
     git clone https://github.com/WSNhub/MySensorsGateway.git
@@ -59,6 +85,17 @@ Next step is to fetch all libraries like Sming, the MySensors and SD card librar
 Now that the setup is done, a simple "make" will build the source. When this is done, the 3 firmware files are ready.
 
     make
+
+##Common pitfalls
+* The pragma statements in the spiffy source
+
+Some (older) compilers have a problem with the way the spiffy code is written. This is the tool used to assemble the file system on the ESP. One solution is to remove those #pragma statements. If that doesn't work out, feel free to reach out for help.
+
+* Cannot open /dev/ttyUSB0: Permission denied
+
+On linux, the user account you are flashing the image with needs clearance to use the serial port, in this case /dev/ttyUSB0. There is a fairly solution for this:
+
+    sudo adduser YOUR_USER dialout
 
 #Flashing the firmware
 The first time an ESP8266 needs to be flashed via an USB cable. A simple "make flash" will transfer the images by using esptool, a tool that is incorporated in the toolchain.
