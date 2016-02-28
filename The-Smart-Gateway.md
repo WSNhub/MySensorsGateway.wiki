@@ -36,20 +36,20 @@ The wireless sensor network targetted by this project consists of 3 main parts:
 
 #Hardware
 ###The NRF chip
-The key part is the nrf24l01+. Do note that it has to be the + version! This one needs to connect to the right GPIO pins to make things work.
+The key part is the nrf24l01+. Do note that it has to be the + version! This one needs to connect to the right GPIO pins to make things work, both for the Arduino-based node and for the gateway.
 
 [[nrfTop.png|alt=connection]]
 
 The connection to the ESP is as follows:
 
-    ESP8266    WeMos    NRF24L01+    Comment
-    GND        GND      GND          Black
-    3.3V       3.3V     VCC          Red
-    GPIO2      9        CE           Orange
-    GPIO15     10       CSN/CS       Yellow
-    GPIO14     13       SCK          Green
-    GPIO13     11       MOSI         Blue
-    GPIO12     12       MISO         Violet
+    ESP8266    WeMos    Arduino    NRF24L01+    Comment
+    GND        GND      GND        GND          Black
+    3.3V       3.3V     3.3V       VCC          Red
+    GPIO2      9        9          CE           Orange
+    GPIO15     10       10         CSN/CS       Yellow
+    GPIO14     13       13         SCK          Green
+    GPIO13     11       11         MOSI         Blue
+    GPIO12     12       12         MISO         Violet
 
 ###Prototyping
 As there is some active development going on for the Smart Gateway, it makes sense to have a prototyping platform that allows you to test new code or images before deploying them to your actual MySensors network. The core developers try to run as many tests as possible before pushing new code, but there is no automated regression infrastructure yet. Only whether or not the code builds is validated using the https://travis-ci.org service.
@@ -62,8 +62,11 @@ The WeMos platform is the most simple to use for prototyping as it has the formf
 
 When using this platform for prototyping, the best option is to also acquire a shield on which you can solder the nrf40l01+. This can either be the prototype board or the data logger shield. The first one allows you to add some room for breadboarding which allows you apart from the nrf40l01+ to add an I/O extender for example and the hardware signing chip. The latter gives you an SD card reader, a real-time clock (not the greatest one but for prototyping it will do) and still has room for the hardware security chip and an I/O extender.
 
+[[proto.jpg|alt=wemos]]
+[[logger.jpg|alt=wemos]]
 
-
+###The real thing
+In the actual network obviously you would want a gateway in a nice enclosure rather than a bunch of packed electronics. More on that will be added later.
 
 #Toolchain
 To build firmware for the ESP8266 a toolchain is required. A toolchain contains a compiler specifically for that CPU and the SDK with contains source and blobs containing the core code to get the chip up and running.
