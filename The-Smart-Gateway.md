@@ -241,9 +241,11 @@ There is a useful "info" command that shows you some useful system information, 
     MySensorsGateway > 
 
 After flashing a connection to the serial interface is automatically attempted. There is however a way to connect manually:
+
     python -m serial.tools.miniterm /dev/ttyUSB0 115200
 
 When connecting fails (on modules with a cheap USB chip) a workaround that might work is:
+
     python -m serial.tools.miniterm /dev/ttyUSB0 9600
     <ctrl>]
     python -m serial.tools.miniterm /dev/ttyUSB0 115200
