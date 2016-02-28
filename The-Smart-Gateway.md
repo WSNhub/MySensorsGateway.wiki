@@ -2,7 +2,7 @@
 Started as a pure bridge between the MySensors RF nodes and the OpenHab controller, this piece of software has grown towards a Smart Gateway, capable of more than just being a bridge. The hardware to run this code on is the ESP8266 wifi module.
 
 #Features
-###Over-the-air upgrades
+###Over-the-air (OTA) upgrades
 The ESP8266 comes with a 4MB flash chip. In the boot loader (rboot) this is divided in 4 parts. 2 of the parts are used to store firmware, to other for a read-write file system. Because there are 2 locations for firmware and only one is used at a time, this allows us to download a new version of the firmware to the unused location, do some verification and if all is well reboot into the new location. If at all the upgrade would fail, no harm would be done as the current firmware is still untouched.
 ###Web-based configuration
 As explained above, there are 2 locations to store a read-write file system. Only one of them is used at a time and it is flashed together with the firmware. This file system is used to store the settings you make, but also holds the html webpages needed for web-based configuration. This file system is built together with the firmware and the html pages are also in the repository in the spiffs directory.
@@ -284,3 +284,12 @@ When connecting fails (on modules with a cheap USB chip) a workaround that might
 ##The web configuration interface
 When the system starts it starts an access point and starts a webserver. The SSID of the access point is built out of "MySensors gateway " and the unique id of this system "System Chip ID     : dc0f28". In the above example this results in "MySensors gateway dc0f28". Currently there is no way to change that, but it could be added. By default there is no password so you can connect to it and use the ip 192.168.4.1 for http and telnet.
 The web configuration will allow you to set up your network configuration, an AP password and MQTT settings. When all is set up properly the gateway can connect to an MQTT server in order to communicate with the controller.
+
+##OTA
+If you would like to increase the flashing speed, instead of using the serial interface you can use OTA. Currently we've foreseen following command 
+
+upgrade http:<ip@-of-your-server>/firmware
+
+
+
+
