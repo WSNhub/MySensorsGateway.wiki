@@ -96,11 +96,11 @@ Some (older) compilers have a problem with the way the spiffy code is written. T
 * Cannot open /dev/ttyUSB0: Permission denied
 
 On linux, the user account you are flashing the image with needs clearance to use the serial port, in this case /dev/ttyUSB0. There is a fairly solution for this:
-
+I
     sudo adduser YOUR_USER dialout
 
 #Flashing the firmware
-The first time an ESP8266 needs to be flashed via an USB cable. A simple "make flash" will transfer the images by using esptool, a tool that is incorporated in the toolchain.
+The first time an ESP8266 needs to be flashed via an USB cable. A simple "make flash" will transfer the images by using esptool, a tool that is incorporated in the toolchain. Do note that on WemOS the flashing does not need any extra hardware manipulation while on other platforms it might be necessary to press a flash button while resetting the module. Once you found out what manipulation is needed, flashing comes down to: 
 
     make flash
 
@@ -108,8 +108,8 @@ It is also possible to do the flashing manually bu using esptool directly. It is
 
     /opt/esp-open-sdk/esptool/esptool.py -p /dev/ttyUSB0 -b 115200 write_flash -ff 40m -fm qio -fs 32m 0x00000 out/firmware/rboot.bin 0x02000 out/firmware/rom0.bin 0x100000 out/firmware/spiff_rom.bin
 
-
 After that the firmware can be flashed over-the-air. The gateway will download the firmware via HTTP from a webserver.
 
 #Checking what's going on
     python -m serial.tools.miniterm /dev/ttyUSB0 115200
+info command => base address
