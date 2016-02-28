@@ -36,11 +36,32 @@ The wireless sensor network targetted by this project consists of 3 main parts:
 
 #Hardware
 ###The NRF chip
-The key part is the nrf24l01+. This one needs to connect to the right GPIO pins to make things work.
+The key part is the nrf24l01+. Do note that it has to be the + version! This one needs to connect to the right GPIO pins to make things work.
 
 [[nrfTop.png|alt=connection]]
 
-There are 2 types of platforms that need to be mentioned. The "real product" platform which can be deployed, and a prototyping platform that is used for development, testing and firmware validation.
+The connection to the ESP is as follows:
+
+    ESP8266    WeMos    NRF24L01+    Comment
+    GND        GND      GND          Black
+    3.3V       3.3V     VCC          Red
+    GPIO2      9        CE           Orange
+    GPIO15     10       CSN/CS       Yellow
+    GPIO14     13       SCK          Green
+    GPIO13     11       MOSI         Blue
+    GPIO12     12       MISO         Violet
+
+###Prototyping
+As there is some active development going on for the Smart Gateway, it makes sense to have a prototyping platform that allows you to test new code or images before deploying them to your actual MySensors network. The core developers try to run as many tests as possible before pushing new code, but there is no automated regression infrastructure yet. Only whether or not the code builds is validated using the https://travis-ci.org service.
+
+There are many options for a prototyping platform. Either a bare ESP8266 on a breadboard, a NodeMCU, various ESP8266 breakout boards either with USB or wothout or the WeMos board. They all run this firmware, as long as the ESP is equipped with 4MB flash. Do note that it is megabyte, not megabit!
+ 
+The WeMos platform is the most simple to use for prototyping as it has the formfactor of an Arduino uno and thus many shields fit on it. As the ESP does not have as many I/O pins as an Arduino, only a couple of shields make sense though.
+
+[[d1_2.jpg|alt=wemos]]
+
+When using this platform for prototyping, the best option is to also acquire a shield on which you can solder the nrf40l01+. This can either be the prototype board or the data logger shield. The first one allows you to add some room for breadboarding which allows you apart from the nrf40l01+ to add an I/O extender for example and the hardware signing chip. The latter gives you an SD card reader, a real-time clock (not the greatest one but for prototyping it will do) and still has room for the hardware security chip and an I/O extender.
+
 
 
 
@@ -107,7 +128,7 @@ I
     sudo adduser YOUR_USER dialout
 
 #Flashing the firmware
-The first time an ESP8266 needs to be flashed via an USB cable. A simple "make flash" will transfer the images by using esptool, a tool that is incorporated in the toolchain. Do note that on WemOS the flashing does not need any extra hardware manipulation while on other platforms it might be necessary to press a flash button while resetting the module. Once you found out what manipulation is needed, flashing comes down to: 
+The first time an ESP8266 needs to be flashed via an USB cable. A simple "make flash" will transfer the images by using esptool, a tool that is incorporated in the toolchain. Do note that on WeMos the flashing does not need any extra hardware manipulation while on other platforms it might be necessary to press a flash button while resetting the module. Once you found out what manipulation is needed, flashing comes down to: 
 
     make flash
 
