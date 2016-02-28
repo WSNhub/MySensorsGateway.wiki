@@ -35,7 +35,14 @@ The wireless sensor network targetted by this project consists of 3 main parts:
 
 
 #Hardware
+###The NRF chip
+The key part is the nrf24l01+. This one needs to connect to the right GPIO pins to make things work.
+
+[[nrfTop.png|alt=connection]]
+
 There are 2 types of platforms that need to be mentioned. The "real product" platform which can be deployed, and a prototyping platform that is used for development, testing and firmware validation.
+
+
 
 #Toolchain
 To build firmware for the ESP8266 a toolchain is required. A toolchain contains a compiler specifically for that CPU and the SDK with contains source and blobs containing the core code to get the chip up and running.
