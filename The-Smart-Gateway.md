@@ -21,6 +21,8 @@ As the ESP has a webserver incorporated, is can be nice to have the flexibility 
 Another use for these would be logging, although not implemented at this time.
 ##And many more
 Obviously there are many cool things inside this firmware at this time, but the coolest ones are the ones you are goint to add. So feel free to propose virtually anything, knowing you will have to defend your idea in front of a jury :-)
+##In progress
+MySensors message signing. Signing each and every message blocks replay attacks. In other words, nobody can spoof messages in your RF network.
 
 #The Mysensors reference setup
 The wireless sensor network targetted by this project consists of 3 main parts:
