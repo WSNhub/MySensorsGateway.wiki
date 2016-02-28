@@ -85,7 +85,7 @@ Fetch the esp-open-sdk repository and start building (make you have write access
     cd esp-open-sdk
     make STANDALONE=y # It will take a while...30+ minutes
 
-Extra steps required on CentOS:
+Extra steps required on CentOS (still not working!!!):
 
     #upgrade autoconf
     cd /tmp
@@ -99,6 +99,8 @@ Extra steps required on CentOS:
     #install gperf
     yum install gperf
 
+    #install makeinfo (textinfo package)
+    yum install texinfo
 
 ###esp-alt-sdk (optional)
 The esp-alt-sdk comes in compiled form, so the only action needed is download and unpack. This is the sdk used for automated builds so as long as the build is not broken you can be sure that your local build will work fine with this sdk.
