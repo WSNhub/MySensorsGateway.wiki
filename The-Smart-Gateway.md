@@ -288,8 +288,8 @@ The web configuration will allow you to set up your network configuration, an AP
 ##OTA
 If you would like to increase the flashing speed, instead of using the serial interface you can use OTA. Currently we've foreseen following command 
 
-upgrade http:<ip@-of-your-server>/firmware
+upgrade http://<ip@-of-your-server>/firmware
 
-
+At this location you should have stored the binaries.
 
 
