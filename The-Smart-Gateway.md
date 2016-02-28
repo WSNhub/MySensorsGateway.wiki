@@ -286,10 +286,10 @@ When the system starts it starts an access point and starts a webserver. The SSI
 The web configuration will allow you to set up your network configuration, an AP password and MQTT settings. When all is set up properly the gateway can connect to an MQTT server in order to communicate with the controller.
 
 ##OTA
-If you would like to increase the flashing speed, instead of using the serial interface you can use OTA. Currently we've foreseen following command 
+If you would like to increase the flashing speed, instead of using the serial interface you can use OTA. Currently we've foreseen following command:
 
-upgrade http://<ip@-of-your-server>/firmware
+    upgrade http://<ip@-of-your-webserver>/firmware
 
-At this location you should have stored the binaries.
+At this location you should have stored the binaries that were build using 'make'. Apache could be a possible webserver to be used.
 
 
