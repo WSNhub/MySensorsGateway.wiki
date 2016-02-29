@@ -108,6 +108,10 @@ Extra steps required on CentOS (still not working!!!):
 The esp-alt-sdk comes in compiled form, so the only action needed is download and unpack. This is the sdk used for automated builds so as long as the build is not broken you can be sure that your local build will work fine with this sdk.
 
     Download from https://bintray.com/kireevco/generic/esp-alt-sdk/1.5.0/view
+    Extract to /opt
+    Rename to esp-open-sdk
+    mkdir /opt/esp-open-sdk/esptool
+    cp /opt/esp-open-sdk/util/esptool.py /opt/esp-open-sdk/esptool/esptool.py
 
 For simplicity also put it in the directory /opt/esp-open-sdk. True, this is ugly but it makes it easier to start building the source code. If the path is different, some scripts have to be patched. So ugly will do for now.
 
