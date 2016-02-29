@@ -160,6 +160,14 @@ It is also possible to do the flashing manually bu using esptool directly. It is
 
 After that the firmware can be flashed over-the-air. The gateway will download the firmware via HTTP from a webserver.
 
+For OSX the following is needed
+
+    mkdir /opt/esp-open-sdk/esptool
+    cp /opt/esp-open-sdk/util/esptool.py /opt/esp-open-sdk/esptool/esptool.py
+    sudo easy_install pip
+    sudo pip install pyserial --upgrade
+    export COM_PORT=/dev/<wchusbserial**something**>
+
 #Ok it's flashed, now what?
 ###The serial/telnet interface
 The ESP always outputs debug information to the serial interface (USB). This information is useful to see what's going on inside the chip. As the chip will not always be connected to your computer, we added a telnet server on the chip so that you can connect remotely to get (part of) the debug information. The whole boot sequence would look like below:
