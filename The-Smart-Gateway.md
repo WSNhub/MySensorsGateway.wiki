@@ -124,6 +124,14 @@ The esp-alt-sdk comes in compiled form, so the only action needed is download an
 
 For simplicity also put it in the directory /opt/esp-open-sdk. True, this is ugly but it makes it easier to start building the source code. If the path is different, some scripts have to be patched. So ugly will do for now.
 
+####The esp-alt-sdk on Windows (Windows 10)
+Installing the esp-alt-sdk ([https://github.com/kireevco/esp-alt-sdk](https://github.com/kireevco/esp-alt-sdk)).
+
+I followed https://github.com/SmingHub/Sming/wiki/Windows-Quickstart. This guide is incomplete (at least in my case) and led to errors because wrong versions of libraries/tools are being downloaded.
+
+So here is the sequence of commands that I executed:
+
+
 ###Serial connection to the ESP
 When flashing is complete, a serial connection to the ESP will be set up. This allows you to enter commands to for example check the state of the ESP. The tool used for that is a python tool which probably is not installed on your system yet. First we are going to install pip for python, a tool that lets you easily install python extensions:
 
@@ -331,5 +339,4 @@ If you would like to increase the flashing speed, instead of using the serial in
     upgrade http://<ip@-of-your-webserver>/firmware
 
 At this location you should have stored the binaries that were build using 'make'. Apache could be a possible webserver to be used.
-
 
