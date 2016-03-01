@@ -177,7 +177,7 @@ There are different options.
 
 I choose to execute from the command line:
 
-*Take care:* The `c:\tools\sming.core\Sming` does not exist, so I cd-ed into `c:\tools\sming\Sming`
+*Take care:* The `c:\tools\sming.core\Sming` does not exist, so I cd-ed into `c:\tools\sming\Sming`.
 
     cd c:\tools\sming\Sming
     make
@@ -215,9 +215,9 @@ Try to build Sming library again:
 #####Install esptool2
 The esptool2 creates the binary files that can be downloaded into the ESP device.
 
-    Download the executable for Windows here: https://dl.dropboxusercontent.com/u/5500141/esptool2.exe.
+    Download the executable for Windows here: [https://dl.dropboxusercontent.com/u/5500141/esptool2.exe](https://dl.dropboxusercontent.com/u/5500141/esptool2.exe).
     Copy the file to a directory of your choice.
-    Add this directory to the PATH. E.g. see: http://www.computerhope.com/issues/ch000549.htm for a how-to.
+    Add this directory to the PATH. E.g. see: [http://www.computerhope.com/issues/ch000549.htm](http://www.computerhope.com/issues/ch000549.htm) for a how-to.
 
 More info about the esptool2 at: http://richard.burtons.org/tag/esptool2/ or https://github.com/raburton/esp8266
 
@@ -234,6 +234,7 @@ Option 1: Build from Eclipse.
     Build (Click on the hammer symbol in the menu bar or Right-click the Basic_Blink project entry and select Build Project
 
 Option 2: Build from the command line.
+
     cd C:\tools\sming.examples\samples\Basic_Blink
     make clean
     make all
@@ -285,6 +286,10 @@ Succes! The LED flashes. Also a terminal opens.
 *Strange thing:* For further updates the push RST and FLASH button does not work anymore. I need to do a power-cycle while keeping the FLASH button pressed. Not very handy.
 It looks as if the RST button does not work anymore. Hardware failure - not very likely.
 Is it disabled in the loaded (Sming/SDK) based code???
+
+*Note:* To use the build target `flash` from eclipse:
+
+    Right-click the project name -> Make Targets -> Build... -> flash -> Build.
 
 ###Serial connection to the ESP
 When flashing is complete, a serial connection to the ESP will be set up. This allows you to enter commands to for example check the state of the ESP. The tool used for that is a python tool which probably is not installed on your system yet. First we are going to install pip for python, a tool that lets you easily install python extensions:
