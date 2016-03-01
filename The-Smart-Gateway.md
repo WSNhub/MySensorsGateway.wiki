@@ -264,7 +264,7 @@ Per project in: C:\tools\sming.examples\samples\Basic_Blink\Makefile-user.mk
     with
     COM_PORT = COM6
 
-My ESP8266 version needs SPI_MODE DIO.
+My ESP8266 version needs SPI_MODE DIO (the default is QIO).
 
     ## Configure flash parameters (for ESP12-E and other new boards):
     Replace
@@ -275,13 +275,16 @@ My ESP8266 version needs SPI_MODE DIO.
 *Note:* The default COM port is defined in C:\tools\sming\Sming\Makefile-windows.mk.
 Do not change it because each connected device will have another COM port.
 
-
 #####Flash the Device.
 
+    Push the FLASH and RST buttons on the NodeMCU (else you will get an Exception: Failed to connect).
     make flash
 
+Succes! The LED flashes. Also a terminal opens.
 
-
+*Strange thing:* For further updates the push RST and FLASH button does not work anymore. I need to do a power-cycle while keeping the FLASH button pressed. Not very handy.
+It looks as if the RST button does not work anymore. Hardware failure - not very likely.
+Is it disabled in the loaded (Sming/SDK) based code???
 
 ###Serial connection to the ESP
 When flashing is complete, a serial connection to the ESP will be set up. This allows you to enter commands to for example check the state of the ESP. The tool used for that is a python tool which probably is not installed on your system yet. First we are going to install pip for python, a tool that lets you easily install python extensions:
