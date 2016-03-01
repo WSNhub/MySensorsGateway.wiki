@@ -131,6 +131,51 @@ I followed https://github.com/SmingHub/Sming/wiki/Windows-Quickstart. This guide
 
 So here is the sequence of commands that I executed:
 
+#####Install Chocolatey
+Open cmd as administrator (right-click -> run as admnistrator)
+
+    @powershell -NoProfile -ExecutionPolicy unrestricted -Command "iex ((new-object net.webclient).DownloadString('https://chocolatey.org/install.ps1'))" && SET PATH=%PATH%;%ALLUSERSPROFILE%\chocolatey\bin
+
+#####Add package repository
+It might sometimes be needed to close//re-open the command window, so close/open terminal.
+
+    choco sources add -name kireevco -source 'https://www.myget.org/F/kireevco-chocolatey/'
+
+#####Install Sming
+    choco install sming -y -source 'https://www.myget.org/F/kireevco-chocolatey/'
+
+Notes:
+Eclipse is 170 MB.
+Installs:
+Sming,
+Eclipse,
+esp2866-udk v2.0.8
+The following directories have been created (maybe more?):
+C:\Program Files\Eclipse Foundation,
+C:\tools,
+C:\Espressif
+
+#####Install Sming Examples (optional)</h2>
+    choco install sming.examples -y -source 'https://www.myget.org/F/kireevco-chocolatey/'
+
+#####Configuration
+You might want to configure your project before building. Edit Makefile-user.mk to the proper values
+
+#####Confirm Environment
+Make sure the MinGW make.exe is the only one in the path. This will correct most "make: *** No rule to make target" problems.
+The `where make.exe` command should only show one make: `C:\Tools\mingw64\msys\1.0\bin\make.exe`.
+
+*Important:* You need to close the command terminal and open a new one (as administrator), else there is no make.exe found!
+
+    where make.exe
+
+#####Fix the SDK 1.50 Problems
+I skipped this step because I did not see any errors.
+
+#####Build Sming Library
+There are different options.
+
+I choose to do:
 
 ###Serial connection to the ESP
 When flashing is complete, a serial connection to the ESP will be set up. This allows you to enter commands to for example check the state of the ESP. The tool used for that is a python tool which probably is not installed on your system yet. First we are going to install pip for python, a tool that lets you easily install python extensions:
@@ -339,4 +384,3 @@ If you would like to increase the flashing speed, instead of using the serial in
     upgrade http://<ip@-of-your-webserver>/firmware
 
 At this location you should have stored the binaries that were build using 'make'. Apache could be a possible webserver to be used.
-
