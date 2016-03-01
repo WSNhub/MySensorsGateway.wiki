@@ -281,6 +281,8 @@ Do not change it because each connected device will have another COM port.
     Push the FLASH and RST buttons on the NodeMCU (else you will get an Exception: Failed to connect).
     make flash
 
+*Note:* The exectuted command is: `/c/Espressif/utils/esptool.exe -p COM6 -b 115200 write_flash -ff 40m -fm dio -fs 4m 0x00000 out/firmware/0x00000.bin 0x09000 out/firmware/0x09000.bin`
+
 Succes! The LED flashes. Also a terminal opens.
 
 *Strange thing:* For further updates the push RST and FLASH button does not work anymore. I need to do a power-cycle while keeping the FLASH button pressed. Not very handy.
