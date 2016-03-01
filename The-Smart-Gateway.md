@@ -287,7 +287,7 @@ Succes! The LED flashes. Also a terminal opens.
 It looks as if the RST button does not work anymore. Hardware failure - not very likely.
 Is it disabled in the loaded (Sming/SDK) based code???
 
-*Note:* To use the build target `flash` from eclipse:
+*Note:* To use the build target `flash` from Eclipse:
 
     Right-click the project name -> Make Targets -> Build... -> flash -> Build.
 
