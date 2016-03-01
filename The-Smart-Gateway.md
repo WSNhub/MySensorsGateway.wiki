@@ -175,7 +175,113 @@ I skipped this step because I did not see any errors.
 #####Build Sming Library
 There are different options.
 
-I choose to do:
+I choose to execute from the command line:
+
+*Take care:* The `c:\tools\sming.core\Sming` does not exist, so I cd-ed into `c:\tools\sming\Sming`
+
+    cd c:\tools\sming\Sming
+    make
+
+I got the following error:
+
+    c:\tools\sming\Sming>make
+    C+ system/m_printf.cpp
+    In file included from c:\tools\sming\sming\smingcore\network\ntpclient.h:8:0,
+                     from c:\tools\sming\sming\smingcore\SystemClock.h:7,
+                     from c:\tools\sming\sming\smingcore\smingcore.h:18,
+                     from system/m_printf.cpp:10:
+    c:\tools\sming\sming\smingcore\platform\station.h:36:25: error: 'SC_TYPE_ESPTOUCH_AIRKISS' was not declared in this scope
+      SCT_EspTouch_AirKiss = SC_TYPE_ESPTOUCH_AIRKISS
+                             ^
+    make: *** [out/build/system/m_printf.o] Error 1
+
+This error is solved by getting a newer SDK (UDK) version. (An upgrade `choco upgrade sming -y -source 'https://www.myget.org/F/kireevco-chocolatey/'` did not help.)
+
+Get a newer SDK (UDK) version.
+
+    Download it from http://programs74.ru/udkew-en.html (dl.programs74.ru/get.php?file=EspressifESP8266DevKit).
+    
+You get a .exe file: Espressif-ESP8266-DevKit-v2.0.9-x86.exe.
+
+    Run the .exe.
+
+Try to build Sming library again:
+
+*Take care:* Do a clean rebuild else there are issues with older stuff hanging around.
+
+    cd c:\tools\sming\Sming
+    make rebuild
+
+#####Install esptool2
+The esptool2 creates the binary files that can be downloaded into the ESP device.
+
+    Download the executable for Windows here: https://dl.dropboxusercontent.com/u/5500141/esptool2.exe.
+    Copy the file to a directory of your choice.
+    Add this directory to the PATH. E.g. see: http://www.computerhope.com/issues/ch000549.htm for a how-to.
+
+More info about the esptool2 at: http://richard.burtons.org/tag/esptool2/ or https://github.com/raburton/esp8266
+
+#####Build Basic_Blink
+Option 1: Build from Eclipse.
+
+    Open Eclipse via "Sming Examples" Desktop link
+      Note on the Desktop link:
+        Link doel: "C:\Program Files\Eclipse Foundation\4.4.2\eclipse\eclipse.exe" -data "\Users\Johan\sming.examples"
+        Link beginnen in: "C:\Program Files\Eclipse Foundation\4.4.2\eclipse"
+      Close the Welcome window.
+    Find Basic_Blink project
+      Select the Basic_Blink project in the Project Explorer.
+    Build (Click on the hammer symbol in the menu bar or Right-click the Basic_Blink project entry and select Build Project
+
+Option 2: Build from the command line.
+    cd C:\tools\sming.examples\samples\Basic_Blink
+    make clean
+    make all
+
+You will have some .bin files now.
+
+    0x00000.bin
+    0x09000.bin
+
+#####Connect an ESP8266 based device (I used a NodeMCU) via USB.
+Check the COM port:
+
+    devmgmt.msc
+
+The NodeMCU appears on COM6.
+
+#####Set the required parameters
+The default COM port in the make flash command is COM3.
+
+How to change this?
+
+Per project in: C:\tools\sming.examples\samples\Basic_Blink\Makefile-user.mk
+
+    ## COM port parameter is required to flash firmware correctly.
+    ## Windows:
+    Replace
+    # COM_PORT = COM3
+    with
+    COM_PORT = COM6
+
+My ESP8266 version needs SPI_MODE DIO.
+
+    ## Configure flash parameters (for ESP12-E and other new boards):
+    Replace
+    # SPI_MODE = dio
+    with
+    SPI_MODE = dio
+
+*Note:* The default COM port is defined in C:\tools\sming\Sming\Makefile-windows.mk.
+Do not change it because each connected device will have another COM port.
+
+
+#####Flash the Device.
+
+    make flash
+
+
+
 
 ###Serial connection to the ESP
 When flashing is complete, a serial connection to the ESP will be set up. This allows you to enter commands to for example check the state of the ESP. The tool used for that is a python tool which probably is not installed on your system yet. First we are going to install pip for python, a tool that lets you easily install python extensions:
