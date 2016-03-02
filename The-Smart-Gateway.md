@@ -330,6 +330,7 @@ Some (older) compilers have a problem with the way the spiffy code is written. T
 On linux, the user account you are flashing the image with needs clearance to use the serial port, in this case /dev/ttyUSB0. There is a fairly solution for this:
 I
     sudo adduser YOUR_USER dialout
+    sudo chmod a+rw /dev/ttyUSB0
 
 #Flashing the firmware
 The first time an ESP8266 needs to be flashed via an USB cable. A simple "make flash" will transfer the images by using esptool, a tool that is incorporated in the toolchain. Do note that on WeMos the flashing does not need any extra hardware manipulation while on other platforms it might be necessary to press a flash button while resetting the module. Once you found out what manipulation is needed, flashing comes down to: 
@@ -349,13 +350,6 @@ For OSX the following is needed
     sudo easy_install pip
     sudo pip install pyserial --upgrade
     export COM_PORT=/dev/<wchusbserial**something**>
-
-Problems with your serial connection on Linux ?  This may help:
-
-    ls -al /dev/ttyUSB*  --> shows 'crw-rw---- 1 root dialout 188, 0 Feb 23 10:33 /dev/ttyUSB0'
-    sudo adduser <your-user> dialout
-    sudo chmod a+rw /dev/ttyUSB0
-
 
 #Ok it's flashed, now what?
 ###The serial/telnet interface
