@@ -350,6 +350,13 @@ For OSX the following is needed
     sudo pip install pyserial --upgrade
     export COM_PORT=/dev/<wchusbserial**something**>
 
+Problems with your serial connection on Linux ?  This may help:
+
+    ls -al /dev/ttyUSB*  --> shows 'crw-rw---- 1 root dialout 188, 0 Feb 23 10:33 /dev/ttyUSB0'
+    sudo adduser <your-user> dialout
+    sudo chmod a+rw /dev/ttyUSB0
+
+
 #Ok it's flashed, now what?
 ###The serial/telnet interface
 The ESP always outputs debug information to the serial interface (USB). This information is useful to see what's going on inside the chip. As the chip will not always be connected to your computer, we added a telnet server on the chip so that you can connect remotely to get (part of) the debug information. The whole boot sequence would look like below:
