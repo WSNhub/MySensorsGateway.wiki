@@ -351,6 +351,12 @@ For OSX the following is needed
     sudo pip install pyserial --upgrade
     export COM_PORT=/dev/<wchusbserial**something**>
 
+If you would like to increase the flashing speed, instead of using the serial interface you can use OTA. We've foreseen following command:
+
+    upgrade http://<ip@-of-your-webserver>/firmware
+
+At this location you should have stored the binaries that were build using 'make'. A possible webserver to be used would be "Apache".
+
 #Ok it's flashed, now what?
 ###The serial/telnet interface
 The ESP always outputs debug information to the serial interface (USB). This information is useful to see what's going on inside the chip. As the chip will not always be connected to your computer, we added a telnet server on the chip so that you can connect remotely to get (part of) the debug information. The whole boot sequence would look like below:
@@ -494,10 +500,3 @@ When connecting fails (on modules with a cheap USB chip) a workaround that might
 ##The web configuration interface
 When the system starts it starts an access point and starts a webserver. The SSID of the access point is built out of "MySensors gateway " and the unique id of this system "System Chip ID     : dc0f28". In the above example this results in "MySensors gateway dc0f28". Currently there is no way to change that, but it could be added. By default there is no password so you can connect to it and use the ip 192.168.4.1 for http and telnet.
 The web configuration will allow you to set up your network configuration, an AP password and MQTT settings. When all is set up properly the gateway can connect to an MQTT server in order to communicate with the controller.
-
-##OTA
-If you would like to increase the flashing speed, instead of using the serial interface you can use OTA. Currently we've foreseen following command:
-
-    upgrade http://<ip@-of-your-webserver>/firmware
-
-At this location you should have stored the binaries that were build using 'make'. Apache could be a possible webserver to be used.
