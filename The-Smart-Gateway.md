@@ -328,8 +328,8 @@ Some (older) compilers have a problem with the way the spiffy code is written. T
 * Cannot open /dev/ttyUSB0: Permission denied
 
 On linux, the user account you are flashing the image with needs clearance to use the serial port, in this case /dev/ttyUSB0. There is a fairly solution for this:
-I
-    sudo adduser YOUR_USER dialout
+
+    sudo adduser <your_user_account> dialout
     sudo chmod a+rw /dev/ttyUSB0
 
 #Flashing the firmware
