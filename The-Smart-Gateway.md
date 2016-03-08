@@ -1,7 +1,7 @@
-#Introduction
+#1)Introduction
 Started as a pure bridge between the MySensors RF nodes and the OpenHab controller, this piece of software has grown towards a Smart Gateway, capable of more than just being a bridge. The hardware to run this code on is the ESP8266 wifi module.
 
-#Features
+#2)Features
 ###Over-the-air (OTA) upgrades
 The ESP8266 comes with a 4MB flash chip. In the boot loader (rboot) this is divided in 4 parts. 2 of the parts are used to store firmware, to other for a read-write file system. Because there are 2 locations for firmware and only one is used at a time, this allows us to download a new version of the firmware to the unused location, do some verification and if all is well reboot into the new location. If at all the upgrade would fail, no harm would be done as the current firmware is still untouched.
 ###Web-based configuration
@@ -24,7 +24,7 @@ Obviously there are many cool things inside this firmware at this time, but the 
 ###In progress
 MySensors message signing. Signing each and every message blocks replay attacks. In other words, nobody can spoof messages in your RF network.
 
-#The Mysensors reference setup
+#3)The Mysensors reference setup
 The wireless sensor network targetted by this project consists of 3 main parts:
 * Sensor- and actuator nodes, basically Arduino-like modules, with a NRF24l01+ module for access to the RF network, and sensors and/or actuators attached to them.
 * A gateway to bridge the RF network and the wifi network, which can be made smart by enabling extra features.
@@ -34,7 +34,7 @@ The wireless sensor network targetted by this project consists of 3 main parts:
 
 
 
-#Hardware
+#4)Hardware
 ###The NRF chip
 The key part is the nrf24l01+. Do note that it has to be the + version! This one needs to connect to the right GPIO pins to make things work, both for the Arduino-based node and for the gateway.
 
@@ -68,7 +68,7 @@ When using this platform for prototyping, the best option is to also acquire a s
 ###The real thing
 In the actual network obviously you would want a gateway in a nice enclosure rather than a bunch of packed electronics. More on that will be added later.
 
-#Toolchain
+#5)Toolchain
 To build firmware for the ESP8266 a toolchain is required. A toolchain contains a compiler specifically for that CPU and the SDK with contains source and blobs containing the core code to get the chip up and running.
 As there is a growing community around ESP8266, there are a few alternative toolchains assembled by enthousiasts. First of all there is the esp-open-sdk which allows you to build a toolchain from source, and should be supported on Windows (cygwin), Mac and Linux. Another variant, which this project uses for automated builds on Travis-ci is the esp-alt-sdk. The esp-alt-sdk needs you to fully compile it, the second one comes in compiled form and only needs to be extracted. Both should allow you to build the gateway source. The below examples are for Ubuntu, but other OSses should work similarly.
 
@@ -305,7 +305,7 @@ Next we install the actual pyserial extension:
 More information on this topic can be found on the adafruit website:
 https://learn.adafruit.com/arduino-lesson-17-email-sending-movement-detector/installing-python-and-pyserial
 
-#Building the firmware
+#6)Building the WSN firmware
 ###We tried to keep it simple...
 Building the firmware can be done in a few steps. First of all the repository should be cloned.
 
