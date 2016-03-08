@@ -364,7 +364,7 @@ On linux, the user account you are flashing the image with needs clearance to us
     sudo adduser <your_user_account> dialout
     sudo chmod a+rw /dev/ttyUSB0
 
-#6.4) Flashing the firmware
+###6.4) Flashing the firmware
 The first time an ESP8266 needs to be flashed via an USB cable. A simple "make flash" will transfer the images by using esptool, a tool that is incorporated in the toolchain. Do note that on WeMos the flashing does not need any extra hardware manipulation while on other platforms it might be necessary to press a flash button while resetting the module. Once you found out what manipulation is needed, flashing comes down to: 
 
     make flash
