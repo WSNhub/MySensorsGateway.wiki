@@ -117,6 +117,10 @@ Extra steps required on CentOS (still not working due to ttyUSB0 not found!!!):
 
     sudo yum install help2man
 
+
+You can now continue at 'Building the WSN firmware'
+
+
 ###5.2) esp-alt-sdk (optional)
 The esp-alt-sdk comes in compiled form, so the only action needed is download and unpack. This is the sdk used for automated builds so as long as the build is not broken you can be sure that your local build will work fine with this sdk.
 
@@ -318,10 +322,16 @@ Next we install the actual pyserial extension:
 More information on this topic can be found on the adafruit website:
 https://learn.adafruit.com/arduino-lesson-17-email-sending-movement-detector/installing-python-and-pyserial
 
-#6) Building the WSN firmware
-###We tried to keep it simple...
-Building the firmware can be done in a few steps. First of all the repository should be cloned.
 
+#6) Building the WSN firmware
+
+Building the firmware can be done in a few steps.
+
+###6.1) Collecting sources and related libraries
+
+Clone the master of the WSN gateway to your machine:
+
+    cd /home/<your-user>
     git clone https://github.com/WSNhub/MySensorsGateway.git
 
 Next step is to fetch all libraries like Sming, the MySensors and SD card library. This is automatically done when executing the setup script.
@@ -329,11 +339,20 @@ Next step is to fetch all libraries like Sming, the MySensors and SD card librar
     cd MySensorsGateway
     ./setup.sh
 
-Now that the setup is done, a simple "make" will build the source. When this is done, the 3 firmware files are ready.
+
+###6.2) Building the firmware
+
+Now that the setup is done, a simple "make" will build the source, resulting in 3 firmware files.
 
     make
 
-###Common pitfalls
+If you want to re-synchronize with the master sources to get the latest changes do:
+
+    git pull
+    make clean
+
+
+###6.3) Common pitfalls
 * The pragma statements in the spiffy source
 
 Some (older) compilers have a problem with the way the spiffy code is written. This is the tool used to assemble the file system on the ESP. One solution is to remove those #pragma statements. If that doesn't work out, feel free to reach out for help.
@@ -345,7 +364,7 @@ On linux, the user account you are flashing the image with needs clearance to us
     sudo adduser <your_user_account> dialout
     sudo chmod a+rw /dev/ttyUSB0
 
-#Flashing the firmware
+#6.4) Flashing the firmware
 The first time an ESP8266 needs to be flashed via an USB cable. A simple "make flash" will transfer the images by using esptool, a tool that is incorporated in the toolchain. Do note that on WeMos the flashing does not need any extra hardware manipulation while on other platforms it might be necessary to press a flash button while resetting the module. Once you found out what manipulation is needed, flashing comes down to: 
 
     make flash
@@ -370,8 +389,7 @@ If you would like to increase the flashing speed, instead of using the serial in
 
 At this location you should have stored the binaries that were build using 'make'. A possible webserver to be used would be "Apache".
 
-#Ok it's flashed, now what?
-###The serial/telnet interface
+###6.5) Tracing and debugging
 The ESP always outputs debug information to the serial interface (USB). This information is useful to see what's going on inside the chip. As the chip will not always be connected to your computer, we added a telnet server on the chip so that you can connect remotely to get (part of) the debug information. The whole boot sequence would look like below:
 
     load 0x40100000, len 1640, room 16 
@@ -510,6 +528,13 @@ When connecting fails (on modules with a cheap USB chip) a workaround that might
     <ctrl>]
     python -m serial.tools.miniterm /dev/ttyUSB0 115200
 
-##The web configuration interface
-When the system starts it starts an access point and starts a webserver. The SSID of the access point is built out of "MySensors gateway " and the unique id of this system "System Chip ID     : dc0f28". In the above example this results in "MySensors gateway dc0f28". Currently there is no way to change that, but it could be added. By default there is no password so you can connect to it and use the ip 192.168.4.1 for http and telnet.
-The web configuration will allow you to set up your network configuration, an AP password and MQTT settings. When all is set up properly the gateway can connect to an MQTT server in order to communicate with the controller.
+###6.6) The web configuration interface
+When the system starts it starts a Wifi Access Point and a webserver. 
+
+The SSID of the access point is composed out of "MySensors gateway" and the unique id of this system "System Chip ID". In the above example this results in "MySensors gateway dc0f28". Currently there is no way to change that, but it could be added. 
+
+By default there is no password so you can connect to it and use the ip 192.168.4.1 for http and telnet.
+
+The web configuration will allow you to set up your network configuration, an AP password and MQTT settings. 
+
+When all is set up properly the gateway can connect to an MQTT server in order to communicate with the controller.
