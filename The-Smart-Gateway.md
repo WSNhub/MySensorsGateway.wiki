@@ -65,8 +65,8 @@ When using this platform for prototyping, the best option is to also acquire a s
 [[proto.jpg|alt=wemos]]
 [[logger.jpg|alt=wemos]]
 
-###The real thing
-In the actual network obviously you would want a gateway in a nice enclosure rather than a bunch of packed electronics. More on that will be added later.
+###The real thing : "SWIG2" (Smart Wifi Gateway v2)
+In the actual network obviously you would want a gateway in a nice enclosure rather than a bunch of packed electronics. This video shows an alternative [assembly video](https://www.youtube.com/watch?v=0iGbIRwIlpc&feature=youtu.be)
 
 #5) Toolchain
 To build firmware for the ESP8266 a toolchain is required. A toolchain contains a compiler specifically for that CPU and the SDK with contains source and blobs containing the core code to get the chip up and running.
@@ -539,5 +539,3 @@ The web configuration will allow you to set up your network configuration, an AP
 
 When all is set up properly the gateway can connect to an MQTT server in order to communicate with the controller.
 
-#7) SWIG2 assembly
-see : [assembly video](https://www.youtube.com/watch?v=0iGbIRwIlpc&feature=youtu.be)
