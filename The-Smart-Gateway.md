@@ -65,7 +65,7 @@ When using this platform for prototyping, the best option is to also acquire a s
 [[proto.jpg|alt=wemos]]
 [[logger.jpg|alt=wemos]]
 
-###The real thing : "SWIG2" (Smart Wifi Gateway v2)
+###The real thing : "SWiG2" (Smart Wifi Gateway v2)
 In the actual network obviously you would want a gateway in a nice enclosure rather than a bunch of packed electronics. This video shows an alternative [assembly video](https://www.youtube.com/watch?v=0iGbIRwIlpc&feature=youtu.be)
 
 #5) Toolchain
