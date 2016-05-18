@@ -538,3 +538,6 @@ By default there is no password so you can connect to it and use the ip 192.168.
 The web configuration will allow you to set up your network configuration, an AP password and MQTT settings. 
 
 When all is set up properly the gateway can connect to an MQTT server in order to communicate with the controller.
+
+#7) SWIG2 assembly
+see : [assembly video](https://www.youtube.com/watch?v=0iGbIRwIlpc&feature=youtu.be)
