@@ -66,3 +66,11 @@ A video (in dutch) has been made in order to explain how to build your gateway. 
 ## The node
 Here is the way you should connect everything on your breadboard.
 (Fritzing schematics to come)
+
+# Running your software
+
+## The controller
+
+## The gateway
+
+## The node
