@@ -1,3 +1,5 @@
+# Table of content
+
 # Introduction
 This page has the purpose of explaining what is needed and how to build the basic in order to implement your own home automation system.
 
@@ -46,3 +48,9 @@ For this node, the buying guide is including a breadboard, a temperature sensor 
 * Capacitor set (1µF to 220µF) ([AliExpress](https://www.aliexpress.com/item/120pcs-12-value-kit-1uF-470uF-Electrolytic-Capacitor-Package-1UF-2-2UF-3-3UF-4-7UF/1856356672.html?spm=2114.13010608.0.0.TD48aJ))
 
 Note: the resistors, capacitor and NRF24 chip can be reused from the gateway buying list
+
+# Building your nodes
+The following section explain how to build the nodes.
+
+## The gateway
+A video (in dutch) has been made in order to explain how to build your gateway. You can find it on [Youtube](https://youtu.be/0iGbIRwIlpc)
