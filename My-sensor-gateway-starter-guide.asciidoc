@@ -3,31 +3,32 @@
 
 toc::[]
 
-# Introduction
+= Introduction
 This page has the purpose of explaining what is needed and how to build the basic in order to implement your own home automation system.
 
-# The setup
+= The setup
 Here is the big picture on what your home automation system will contains.
 
 image::https://github.com/WSNhub/MySensorsGateway/wiki/wsn_overview.jpg[The big setup]  
 
-It contains 3 main parts:  
-. The controller  
+It contains 3 main parts:
+
+. [underline]*The controller* +
 It orchestrates the whole network. It runs for instance OpenHab and a MQTT server in order to control and report your network.  
-. The gateway  
+. [underline]*The gateway* +
 The gateway is the bridge in between the RF network and the Wifi network.  
-. The nodes  
+. [underline]*The nodes* +
 A node can be a temperature sensor or a switch light controller. This is were you your creativity can be used in order to make your network having the functionality you like.
 
-# Buying guide
-This section will list where you can find all the elements to build your own home automation system. The best prices can be found on [AliExpress](https://www.aliexpress.com). But since this is coming directly from China by boats, it takes usually 2 weeks (sometimes a month if your are hitting some Chinese vacation) before your order arrives. If you want faster delivery time, you can also check on E-bay.
+= Buying guide
+This section will list where you can find all the elements to build your own home automation system. The best prices can be found on https://www.aliexpress.com[AliExpress]. But since this is coming directly from China by boats, it takes usually 2 weeks (sometimes a month if your are hitting some Chinese vacation) before your order arrives. If you want faster delivery time, you can also check on E-bay.
 
 The following section will give link for AliExpress.
 
-## The controller
+== The controller
 There is not really a specific platform to run OpenHab and MQTT. However, it is recommended to have something that is running 24/7 otherwise your home automation system won't be accessible. For that purpose, a Raspberry PI or equivalent can do the job. If you have a NAS at home, this can also be a good candidate. For test purpose, your PC can be used. Later on on this wiki, it will be explained how to install and configure MQTT.
 
-## The gateway
+== The gateway
 Here is the list of the material you need to have in order to build the gateway. Be careful that the PCB case is not on AliExpress. We usually buy it from Action
 
 * SWIG pcb (contact MCC to buy one)
@@ -42,7 +43,7 @@ Here is the list of the material you need to have in order to build the gateway.
 * PCB case (to be found in Action)
 * Slow blow fuse (https://www.aliexpress.com/item/Free-Shipping-one-lot-50pcs-2A-250V-3-6x10mm-Axial-leade-Fuses-Glass-Slow-Blow-2/1608305642.html?spm=2114.30010308.3.178.VFb36X&ws_ab_test=searchweb0_0,searchweb201602_2_10065_10068_10069_10084_10083_10017_10080_10082_10081_10060_10061_10062_10056_10055_10054_10059_10078_10079_10073_10070_421_420_10052_10053_10050_10051,searchweb201603_9&btsid=c39c37be-2cca-434d-8b57-0ce7d8e44374[AliExpress])
 
-## The node
+== The node
 For this node, the buying guide is including a breadboard, a temperature sensor and some diode. With this, you'll be able to make your proof of concept working before making the final version of your own node.
 
 * Kit (Breadboard + power supply adapter + jumper cables) (https://www.aliexpress.com/item/3-3V-5V-MB102-Breadboard-power-module-MB-102-830-points-Solderless-Prototype-Bread-board-kit/32219528385.html?spm=2114.13010608.0.0.if3dH8[AliExpress])
@@ -57,20 +58,20 @@ For this node, the buying guide is including a breadboard, a temperature sensor 
 
 Note: the resistors, capacitors and NRF24 chip can be reused from the gateway buying list
 
-# Building your nodes
+= Building your nodes
 The following section explain how to build the nodes.
 
-## The gateway
+== The gateway
 A video (in dutch) has been made in order to explain how to build your gateway. You can find it on https://youtu.be/0iGbIRwIlpc[Youtube]
 
-## The node
+== The node
 Here is the way you should connect everything on your breadboard.
 (Fritzing schematics to come)
 
-# Running your software
+= Running your software
 
-## The controller
+== The controller
 
-## The gateway
+== The gateway
 
-## The node
+== The node
